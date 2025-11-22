@@ -1,0 +1,6 @@
+@media screen and (max-width: 768px) {
+  aside.close-side-anim {
+    left: -270px;
+    transition: left 500ms ease;
+  }
+}

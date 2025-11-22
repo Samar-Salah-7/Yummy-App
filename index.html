@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Yummy</title>
+    <meta name="description" content="This is my Simple Yummy App" />
+    <link rel="shortcut icon" href="images/logo.png" type="image/x-icon" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="css/all.min.css" />
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/media.css" />
+  </head>
+  <body class="position-relative">
+    <div class="loading d-none" id="loading">
+      <span class="loader"></span>
+    </div>
+    <aside
+      class="min-vh-100 d-flex position-fixed top-0 close-side-anim"
+      id="aside"
+    >
+      <div
+        class="side-nav-content d-flex flex-column justify-content-between bg-black text-light p-4"
+      >
+        <div class="links">
+          <ul class="list-unstyled overflow-hidden" id="linksNavUl">
+            <li class="py-2" id="searchLink">Search</li>
+            <li class="py-2" id="categoryLink">Categories</li>
+            <li class="py-2" id="areaLink">Area</li>
+            <li class="py-2" id="ingredientLink">Ingredients</li>
+            <li class="py-2" id="contactLink">Contact Us</li>
+          </ul>
+        </div>
+        <div class="footer-nav-content">
+          <div class="social-icons">
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-twitter"></i>
+            <i class="fa-solid fa-globe"></i>
+          </div>
+          <div class="copyright mb-3">
+            <p class="m-0 p-0">Copyright Â© 2019 All Rights</p>
+            <span>Reserved.</span>
+          </div>
+        </div>
+      </div>
+      <div
+        class="side-nav-header bg-white text-black d-flex flex-column justify-content-between align-content-center text-center px-2 py-4"
+      >
+        <div class="img-nav">
+          <img src="images/logo.png" alt="logo-image" style="width: 50px" />
+        </div>
+        <div class="colse-open-nav">
+          <i class="fa-solid fa-xmark d-none" id="closeSideIcon"></i>
+          <i class="fa-solid fa-bars d-block" id="openSideIcon"></i>
+        </div>
+        <div class="footer-nav-header">
+          <div><i class="fa-solid fa-globe"></i></div>
+          <div><i class="fa-solid fa-share-nodes"></i></div>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <div class="container" id="container">
+        <div class="row py-3 d-none" id="searchRowInputs"></div>
+        <div class="row g-4" id="rowData">
+          <!-- <div class="col-md-3">
+            <div class="inner">
+              <div
+                class="img-meal cursor-pointer position-relative rounded-3 overflow-hidden"
+              >
+                <img src="images/logo.png" alt="meal-image" class="w-100" />
+                <div
+                  class="layer-meal bg-white text-black bg-opacity-75 position-absolute d-flex align-items-center px-2"
+                >
+                  <h3>Susshi</h3>
+                </div>
+              </div>
+            </div>
+          </div> -->
+        </div>
+      </div>
+    </main>
+
+    <section></section>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
