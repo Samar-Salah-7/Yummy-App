@@ -21,9 +21,13 @@ body {
   background-color: var(--primary-bg-color);
 }
 i,
-li,
-.img-meal {
+.side-nav-content li,
+.img-meal,
+.cursor-pointer {
   cursor: pointer;
+}
+.cursor-pointer i {
+  font-size: 64px;
 }
 
 aside {
@@ -46,6 +50,7 @@ aside.open-side-anim {
   left: 0px;
   transition: left 500ms ease;
 }
+/* Animate Side-bar Links */
 aside .side-nav-content .links ul li {
   position: relative;
   bottom: -200px;
@@ -66,7 +71,7 @@ main .img-meal .layer-meal {
 main .img-meal:hover .layer-meal {
   bottom: 0px;
 }
-
+/* /////////////////Loader//////// */
 .loading {
   position: fixed;
   inset: 0;
@@ -83,7 +88,7 @@ main .img-meal:hover .layer-meal {
   border-radius: 50%;
   width: 48px;
   height: 48px;
-  color: var(--secondary-bg-color);
+  color: yellow;
 }
 .loader:before,
 .loader:after {
@@ -99,7 +104,7 @@ main .img-meal:hover .layer-meal {
   animation: 1s spin linear infinite;
 }
 .loader:after {
-  color: var(--active-hover-color);
+  color: white;
   transform: rotateY(70deg);
   animation-delay: 0.4s;
 }
