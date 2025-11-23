@@ -1,23 +1,17 @@
 :root {
   --primary-bg-color: #0d0d0d;
-  --secondary-bg-color: #dbdeff;
   --primary-txt-color: #fff;
   --secondary-txt-color: #464646;
-  --active-hover-color: #1f9ccd;
 }
 * {
   box-sizing: border-box;
   scroll-behavior: smooth;
-}
-::selection {
-  background-color: var(--primary-bg-color);
 }
 body {
   color: var(--primary-txt-color);
   margin: 0px;
   padding: 0px;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-
   background-color: var(--primary-bg-color);
 }
 i,
