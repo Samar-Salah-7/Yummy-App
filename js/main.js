@@ -82,7 +82,7 @@ async function displayMeals(mealsArr) {
               >
                 <img src="${mealsArr[i].strMealThumb}" alt="meal-image" class="w-100" />
                 <div
-                  class="layer-meal bg-white text-black bg-opacity-75 position-absolute d-flex align-items-center px-5"
+                  class="layer-meal bg-white text-black bg-opacity-75 position-absolute d-flex align-items-center px-3"
                 >
                   <h3>${mealsArr[i].strMeal}</h3>
                 </div>
@@ -184,8 +184,8 @@ async function displayDetails() {
             </ul>
             <h3>Tags:</h3>
             <div class="d-flex flex-wrap">
-              <a href="${descArr[0].strSource}" class="btn btn-success text-white m-2 ">Source</a>
-              <a href="${descArr[0].strYoutube}" class="btn btn-danger text-white m-2">Youtube</a>
+              <a href="${descArr[0].strSource}" class="btn btn-success text-white m-1 ">Source</a>
+              <a href="${descArr[0].strYoutube}" class="btn btn-danger text-white m-1">Youtube</a>
             </div>
           </div>
         </div>`;
