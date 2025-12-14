@@ -133,13 +133,17 @@ function showSearchPage() {
 async function getByFirstLetter(fLetter) {
   loadingDiv.classList.replace("d-none", "d-flex");
   closeSideBar();
-  if (fLetter === "") return;
+  if (fLetter === "") {
+    loadingDiv.classList.replace("d-flex", "d-none");
+    return;
+  }
 
   let res = await fetch(
     `https://www.themealdb.com/api/json/v1/1/search.php?f=${fLetter}`
   );
   res = await res.json();
   res.meals ? displayMeals(res.meals) : displayMeals([]);
+  loadingDiv.classList.replace("d-flex", "d-none");
 }
 // ///////////////////For Details
 async function getMealDetails(mealId) {
@@ -148,13 +152,46 @@ async function getMealDetails(mealId) {
   let res = await fetch(
     `https://www.themealdb.com/api/json/v1/1/lookup.php?i=${mealId}`
   );
-
+  console.log(mealId);
   let Mydata = await res.json();
   descArr = Mydata.meals;
   console.log(Mydata.meals);
   await displayDetails();
   loadingDiv.classList.replace("d-flex", "d-none");
 }
+
+function getIngredients(meal) {
+  let ingredients = "";
+
+  for (let i = 1; i <= 20; i++) {
+    let ingredient = meal[`strIngredient${i}`];
+    let measure = meal[`strMeasure${i}`];
+
+    if (ingredient && ingredient.trim() !== "") {
+      ingredients += `
+        <li class="alert alert-info m-2 p-1">
+          ${measure ? measure : ""} ${ingredient}
+        </li>`;
+    }
+  }
+
+  return ingredients;
+}
+function getTags(meal) {
+  if (!meal.strTags) return "";
+
+  let tagsArr = meal.strTags.split(",");
+
+  let tags = "";
+  for (let i = 0; i < tagsArr.length; i++) {
+    tags += `<li class="alert alert-danger m-2 p-1">
+          ${tagsArr[i]}
+        </li>`;
+  }
+
+  return tags;
+}
+
 async function displayDetails() {
   console.log("diiiiiiiiiiii");
   let descCartona = `<div class="col-md-4 text-white">
@@ -177,15 +214,19 @@ async function displayDetails() {
             </h3>
             <h3>Recipes:</h3>
             <ul class="list-unstyled d-flex flex-wrap">
-              <li class="alert alert-info m-2">${descArr[0].strIngredient1}</li>
-              <li class="alert alert-info m-2">${descArr[0].strIngredient2}</li>
-              <li class="alert alert-info m-2">${descArr[0].strIngredient3}</li>
-              <li class="alert alert-info m-2">${descArr[0].strIngredient4}</li>
+               ${getIngredients(descArr[0])}
             </ul>
             <h3>Tags:</h3>
+             <ul class="list-unstyled d-flex flex-wrap">
+               ${getTags(descArr[0])}
+            </ul>
             <div class="d-flex flex-wrap">
-              <a href="${descArr[0].strSource}" class="btn btn-success text-white m-1 ">Source</a>
-              <a href="${descArr[0].strYoutube}" class="btn btn-danger text-white m-1">Youtube</a>
+              <a href="${
+                descArr[0].strSource
+              }" class="btn btn-success text-white mx-1 mb-3">Source</a>
+              <a href="${
+                descArr[0].strYoutube
+              }" class="btn btn-danger text-white mx-1 mb-3">Youtube</a>
             </div>
           </div>
         </div>`;
